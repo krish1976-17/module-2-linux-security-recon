@@ -1,0 +1,26 @@
+services:
+  juice-shop:
+    image: bkimminich/juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - lab
+
+  zap-baseline:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles:
+      - scan
+    command:
+      - zap-baseline.py
+      - -t
+      - http://juice-shop:3000
+      - -m
+      - "1"
+    depends_on:
+      - juice-shop
+    networks:
+      - lab
+
+networks:
+  lab:
+    internal: true

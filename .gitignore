@@ -1,0 +1,8 @@
+# Keep machine-specific captures and exports out of Git by default.
+evidence/
+*.pcap
+*.pcapng
+*.har
+*.xml
+*.html
+*.log
